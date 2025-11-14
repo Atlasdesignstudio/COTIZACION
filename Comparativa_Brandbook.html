@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOMENTUM – Comparativa de Brandbooks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink: #0a0a0a;
+            --ink-light: #d1d1d6;
+            --ink-subtle: #9b9ba0;
+            --surface: #000000;
+            --accent: #0071e3;
+            --accent-hover: #0a84ff;
+            --accent-soft: rgba(0, 113, 227, 0.12);
+            --radius-lg: 999px;
+            --radius-card: 18px;
+            --shadow-card: 0 18px 60px rgba(0, 0, 0, 0.35);
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, "Helvetica Neue", "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1a1a1a 0%, #000000 55%, #020202 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+
+        .wrapper {
+            max-width: 1080px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .hero-logo img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 28px;
+            filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.6));
+        }
+
+        .hero-kicker {
+            font-size: 0.8rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--ink-subtle);
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 5vw, 3.4rem);
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--ink-light);
+            letter-spacing: -0.01em;
+            margin-bottom: 16px;
+        }
+
+        .hero-meta {
+            font-size: 0.9rem;
+            color: var(--ink-subtle);
+        }
+
+        .hero-meta strong {
+            color: var(--ink-light);
+            font-weight: 500;
+        }
+
+        .compare-card {
+            margin-top: 32px;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.08), rgba(9,9,11,0.95));
+            border-radius: 24px;
+            padding: 28px 24px 26px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(22px);
+        }
+
+        .compare-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-end;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .compare-header-text h2 {
+            font-size: 1.3rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-bottom: 6px;
+        }
+
+        .compare-header-text p {
+            font-size: 0.95rem;
+            color: var(--ink-subtle);
+        }
+
+        .back-link {
+            font-size: 0.85rem;
+            color: var(--ink-light);
+            text-decoration: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(10px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            background: rgba(23, 23, 32, 0.95);
+            transform: translateY(-1px);
+        }
+
+        .back-link span.icon {
+            font-size: 0.9rem;
+            margin-bottom: 1px;
+        }
+
+        .compare-table-wrapper {
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px; /* deja aire entre filas */
+            font-size: 0.95rem;
+        }
+
+        .compare-table thead {
+            background: transparent;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            padding: 14px 18px;
+            text-align: left;
+        }
+
+        .compare-table th {
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-subtle);
+            border: none;
+        }
+
+        .compare-table thead tr {
+            background: none;
+        }
+
+        .compare-table tbody tr {
+            background: rgba(15, 15, 20, 0.95);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .compare-table tbody tr td {
+            border-bottom: none;
+        }
+
+        .compare-table td {
+            color: var(--ink-light);
+            vertical-align: top;
+        }
+
+        /* Columna de “Aspecto” como etiqueta visual */
+        .compare-table td.aspect {
+            width: 26%;
+            font-weight: 600;
+            color: #f9fafb;
+            background: rgba(17, 24, 39, 0.9);
+            border-radius: 16px 0 0 16px;
+            border-right: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* Columnas de cada plan con código de color suave */
+        .compare-table td.col-completo {
+            background: radial-gradient(circle at top left, rgba(34,197,94,0.16), rgba(15,23,42,0.95));
+        }
+
+        .compare-table td.col-reducido {
+            background: radial-gradient(circle at top right, rgba(59,130,246,0.16), rgba(15,23,42,0.95));
+            border-radius: 0 16px 16px 0;
+        }
+
+        /* Titulares dentro de cada celda */
+        .compare-table .cell-title {
+            display: block;
+            font-weight: 600;
+            color: #e5e7eb;
+            margin-bottom: 4px;
+        }
+
+        .compare-table .cell-body {
+            font-size: 0.88rem;
+            color: var(--ink-subtle);
+            line-height: 1.6;
+        }
+
+        /* Pills de estado */
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            margin-bottom: 6px;
+        }
+
+        .pill.on {
+            background: rgba(34,197,94,0.18);
+            border-color: rgba(34,197,94,0.7);
+            color: #bbf7d0;
+        }
+
+        .pill.off {
+            background: rgba(148,163,184,0.18);
+            border-color: rgba(148,163,184,0.7);
+            color: #e5e7eb;
+        }
+
+        .pill.extra {
+            background: rgba(37,99,235,0.16);
+            border-color: rgba(59,130,246,0.9);
+            color: #dbeafe;
+        }
+
+        .price-highlight {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f9fafb;
+        }
+
+        .price-note {
+            font-size: 0.8rem;
+            color: var(--ink-subtle);
+            margin-top: 4px;
+        }
+
+        .plans-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .plan-card {
+            flex: 1 1 260px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 18px 18px 16px;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.04), rgba(10,10,18,0.96));
+        }
+
+        .plan-title {
+            font-size: 0.9rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            margin-bottom: 6px;
+        }
+
+        .plan-price {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 4px;
+        }
+
+        .plan-price span.currency {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-right: 3px;
+        }
+
+        .plan-caption {
+            font-size: 0.85rem;
+            color: var(--ink-subtle);
+            margin-bottom: 10px;
+        }
+
+        .plan-link {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: #e5e7eb;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            background: rgba(15, 15, 25, 0.9);
+            transition: var(--transition);
+        }
+
+        .plan-link:hover {
+            background: rgba(30, 64, 175, 0.8);
+            border-color: rgba(191, 219, 254, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .plan-link span.icon {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 720px) {
+            .compare-card {
+                padding: 22px 18px 20px;
+            }
+            .compare-table td,
+            .compare-table th {
+                padding: 10px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="wrapper">
+            <header class="header">
+                <div class="hero-logo">
+                    <!-- Usa la misma ruta de logo que en el index -->
+                    <img src="LOGO.png" alt="Logo Mathias Meneses">
+                </div>
+                <div class="hero-kicker">Comparativa de propuestas</div>
+                <h1 class="hero-title">MOMENTUM</h1>
+                <div class="hero-subtitle">Brandbook Completo vs Brandbook Reducido</div>
+                <div class="hero-meta">
+                    Preparado por <strong>Mathias Meneses Mora</strong> · 
+                    <strong><script>document.write(new Date().toLocaleDateString('es-ES'));</script></strong>
+                </div>
+            </header>
+
+            <section class="compare-card">
+                <div class="compare-header">
+                    <div class="compare-header-text">
+                        <h2>Comparativa general</h2>
+                        <p>Resumen de alcance, enfoque y nivel de profundidad de cada versión del Brandbook propuesta para MOMENTUM.</p>
+                    </div>
+                    <a href="index.html" class="back-link">
+                        <span class="icon">←</span>
+                        <span>Volver al índice de propuestas</span>
+                    </a>
+                </div>
+
+                <div class="compare-table-wrapper">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>Brandbook Completo</th>
+                                <th>Brandbook Reducido</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="aspect">Alcance general</td>
+                                <td class="col-completo">
+                                    <span class="cell-title">Identidad estratégica + sistema visual + aplicaciones.</span>
+                                    <span class="cell-body">Incluye definición de esencia, relato estratégico y toda la base visual para el ecosistema de MOMENTUM.</span>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="cell-title">Sistema visual + aplicaciones de marca.</span>
+                                    <span class="cell-body">Se centra en construir y estandarizar la identidad visual, partiendo de una base estratégica ya existente.</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Identidad estratégica</td>
+                                <td class="col-completo">
+                                    <span class="pill on">Incluida</span><br>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="pill off">No incluida</span><br>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Sistema de identidad visual</td>
+                                <td class="col-completo">
+                                    <span class="pill on">Incluido</span><br>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="pill on">Incluido</span><br>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Aplicaciones de marca</td>
+                                <td class="col-completo">
+                                    <span class="pill on">Incluido</span><br>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="pill on">Incluido</span><br>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Workshops y alineamiento</td>
+                                <td class="col-completo">
+                                    <span class="cell-body">Fase profunda de alineamiento estratégico + workshop para definición de esencia y posicionamiento.</span>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="cell-body">Enfoque de alineamiento enfocado en criterios visuales y uso consistente de la identidad.</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Duración estimada</td>
+                                <td class="col-completo">
+                                    <span class="cell-title">≈ 5 semanas</span>
+                                    <span class="cell-body">Desde la confirmación del proyecto.</span>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="cell-title">≈ 3 semanas</span>
+                                    <span class="cell-body">Desde la confirmación del proyecto.</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Inversión base</td>
+                                <td class="col-completo">
+                                    <span class="price-highlight">$2,000 USD</span>
+                                    <div class="price-note">Brandbook completo.</div>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="price-highlight">$1,400 USD</span>
+                                    <div class="price-note">Brandbook reducido.</div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Asset Kit Digital</td>
+                                <td class="col-completo">
+                                    <span class="pill extra">+ $600 USD opcional</span><br>
+                                    <span class="cell-body">Herramienta digital interna para acceder y descargar assets de forma centralizada. Debe confirmarse al inicio del proyecto.</span>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="pill extra">+ $600 USD opcional</span><br>
+                                    <span class="cell-body">Herramienta digital interna para acceder y descargar assets de forma centralizada. Debe confirmarse al inicio del proyecto.</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="aspect">Uso recomendado</td>
+                                <td class="col-completo">
+                                    <span class="cell-body">Ideal para MOMENTUM si se busca dejar completamente definida la esencia, narrativa estratégica y base visual a largo plazo.</span>
+                                </td>
+                                <td class="col-reducido">
+                                    <span class="cell-body">Ideal si ya existe claridad estratégica y la prioridad es profesionalizar y estandarizar la expresión visual.</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="plans-footer">
+                    <div class="plan-card">
+                        <div class="plan-title">Brandbook Completo</div>
+                        <div class="plan-price">
+                            <span class="currency">$</span>2,000
+                        </div>
+                        <div class="plan-caption">
+                            Identidad estratégica, sistema visual completo y aplicaciones clave de marca.
+                        </div>
+                        <a href="BrandBook_Completo.html" class="plan-link">
+                            <span class="icon">⟶</span>
+                            <span>Ver propuesta completa</span>
+                        </a>
+                    </div>
+
+                    <div class="plan-card">
+                        <div class="plan-title">Brandbook Reducido</div>
+                        <div class="plan-price">
+                            <span class="currency">$</span>1,400
+                        </div>
+                        <div class="plan-caption">
+                            Sistema de identidad visual + aplicaciones de marca, sin fase estratégica completa.
+                        </div>
+                        <a href="BrandBook_Reducido.html" class="plan-link">
+                            <span class="icon">⟶</span>
+                            <span>Ver propuesta reducida</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
